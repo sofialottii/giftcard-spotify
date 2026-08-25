@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attivazione Regalo</title>
+    <style>
+        /* Reset base e font di sistema in stile Spotify */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            /* Sfondo scuro Spotify */
+            color: #FFFFFF;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Animazione della rotellina di caricamento */
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(29, 185, 84, 0.2);
+            border-top-color: #1DB954;
+            /* Verde Spotify */
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Spunta di successo (nascosta all'inizio) */
+        .checkmark {
+            display: none;
+            width: 60px;
+            height: 60px;
+            background-color: #1DB954;
+            border-radius: 50%;
+            position: relative;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Disegno la spunta in CSS puro */
+        .checkmark::after {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 13px;
+            width: 14px;
+            height: 24px;
+            border: solid white;
+            border-width: 0 4px 4px 0;
+            transform: rotate(45deg);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Testi */
+        h2 {
+            margin-top: 30px;
+            margin-bottom: 8px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            transition: color 0.3s ease;
+        }
+
+        p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #B3B3B3;
+            /* Grigio chiaro Spotify */
+        }
+
+        .success-text {
+            color: #1DB954;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Area Animazione -->
+        <div class="spinner" id="spinner"></div>
+        <div class="checkmark" id="checkmark"></div>
+
+        <!-- Area Testi -->
+        <h2 id="status-text">Attivazione abbonamento in corso...</h2>
+        <p id="sub-text">Non chiudere questa pagina</p>
+    </div>
+
+    <script>
+        // Quando la pagina è caricata, facciamo partire il timer
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const spinner = document.getElementById('spinner');
+            const checkmark = document.getElementById('checkmark');
+            const statusText = document.getElementById('status-text');
+            const subText = document.getElementById('sub-text');
+
+            // FASE 1: Finto caricamento (impostato a 3.5 secondi)
+            setTimeout(() => {
+
+                // Nascondiamo il caricamento e mostriamo la spunta verde
+                spinner.style.display = 'none';
+                checkmark.style.display = 'block';
+
+                // Cambiamo i testi
+                statusText.innerText = 'Premium Attivato!';
+                statusText.classList.add('success-text'); // Diventa verde
+                subText.innerText = 'Apertura app in corso...';
+
+                // FASE 2: Attesa di 1.5 secondi per far leggere il messaggio, poi apriamo l'app
+                setTimeout(() => {
+
+                    // --- MODIFICA QUI IL LINK SE VUOI UNA PLAYLIST ---
+                    // Es: window.location.href = "spotify:playlist:37i9dQZF1DXcBWIGoYBM5M";
+                    window.location.href = "spotify:home";
+
+                }, 1500);
+
+            }, 3500); // 3500 millisecondi = 3.5 secondi
+        });
+    </script>
+
+</body>
+
+</html>
