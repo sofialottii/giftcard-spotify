@@ -1,17 +1,15 @@
 <!DOCTYPE html>
 <html lang="it">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Attivazione Regalo</title>
+    <title>Regalo Premium</title>
     <style>
-        /* Reset base e font di sistema in stile Spotify */
+        /*reset e font stile spotify*/
         body {
             margin: 0;
             padding: 0;
             background-color: #121212;
-            /* Sfondo scuro Spotify */
             color: #FFFFFF;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             display: flex;
@@ -21,71 +19,70 @@
             text-align: center;
         }
 
+        /* effetto card */
         .container {
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 20px;
+            padding: 35px 25px;
+            background: linear-gradient(145deg, #181818, #121212);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            max-width: 85%;
+            width: 300px;
         }
 
-        /* Animazione della rotellina di caricamento */
+        /* animazione della rotellina */
         .spinner {
-            width: 60px;
-            height: 60px;
-            border: 4px solid rgba(29, 185, 84, 0.2);
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(29, 185, 84, 0.15);
             border-top-color: #1DB954;
-            /* Verde Spotify */
             border-radius: 50%;
             animation: spin 1s linear infinite;
+            margin-bottom: 20px;
         }
 
         @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+            to { transform: rotate(360deg); }
         }
 
-        /* Spunta di successo (nascosta all'inizio) */
+        /* spunta di successo */
         .checkmark {
             display: none;
-            width: 60px;
-            height: 60px;
+            width: 55px;
+            height: 55px;
             background-color: #1DB954;
             border-radius: 50%;
             position: relative;
-            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 20px;
         }
 
-        /* Disegno la spunta in CSS puro */
         .checkmark::after {
             content: '';
             position: absolute;
-            left: 20px;
+            left: 19px;
             top: 13px;
-            width: 14px;
-            height: 24px;
-            border: solid white;
-            border-width: 0 4px 4px 0;
+            width: 12px;
+            height: 22px;
+            border: solid #121212; /* colore scuro per contrasto */
+            border-width: 0 3px 3px 0;
             transform: rotate(45deg);
+            border-radius: 2px;
         }
 
         @keyframes popIn {
-            0% {
-                transform: scale(0);
-            }
-
-            100% {
-                transform: scale(1);
-            }
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
         }
 
-        /* Testi */
+        /* testi Principali */
         h2 {
-            margin-top: 30px;
-            margin-bottom: 8px;
-            font-size: 1.4rem;
+            margin: 0 0 8px 0;
+            font-size: 1.3rem;
             font-weight: 700;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.3px;
             transition: color 0.3s ease;
         }
 
@@ -93,15 +90,63 @@
             margin: 0;
             font-size: 0.95rem;
             color: #B3B3B3;
-            /* Grigio chiaro Spotify */
+            line-height: 1.4;
         }
 
         .success-text {
             color: #1DB954;
         }
+
+        /* mittenti */
+        .gift-signatures {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: none; /* nascosto all'inizio */
+            animation: fadeInUp 0.8s ease forwards;
+            width: 100%;
+        }
+
+        .gift-signatures p {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .gift-signatures h3 {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 700;
+            /* effetto gradiente sul testo */
+            background: -webkit-linear-gradient(0deg, #FFFFFF, #B3B3B3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(15px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* testo lampeggiante finale per l'app */
+        .app-loader {
+            display: none;
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #1DB954;
+            font-weight: 500;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
     </style>
 </head>
-
 <body>
 
     <div class="container">
@@ -110,44 +155,55 @@
         <div class="checkmark" id="checkmark"></div>
 
         <!-- Area Testi -->
-        <h2 id="status-text">Attivazione abbonamento in corso...</h2>
-        <p id="sub-text">Non chiudere questa pagina</p>
+        <h2 id="status-text">Attivazione in corso...</h2>
+        <p id="sub-text">Sincronizzazione account</p>
+
+        <!-- Firme -->
+        <div class="gift-signatures" id="signatures">
+            <p>Un regalo da</p>
+            <h3>Emma & Sofia</h3>
+        </div>
+
+        <!-- Avviso apertura app -->
+        <div class="app-loader" id="app-loader">
+            Apertura app in corso...
+        </div>
     </div>
 
     <script>
-        // Quando la pagina è caricata, facciamo partire il timer
         document.addEventListener('DOMContentLoaded', () => {
-
+            
             const spinner = document.getElementById('spinner');
             const checkmark = document.getElementById('checkmark');
             const statusText = document.getElementById('status-text');
             const subText = document.getElementById('sub-text');
+            const signatures = document.getElementById('signatures');
+            const appLoader = document.getElementById('app-loader');
 
-            // FASE 1: Finto caricamento (impostato a 3.5 secondi)
             setTimeout(() => {
-
-                // Nascondiamo il caricamento e mostriamo la spunta verde
                 spinner.style.display = 'none';
                 checkmark.style.display = 'block';
-
-                // Cambiamo i testi
-                statusText.innerText = 'Premium Attivato!';
-                statusText.classList.add('success-text'); // Diventa verde
-                subText.innerText = 'Apertura app in corso...';
-
-                // FASE 2: Attesa di 1.5 secondi per far leggere il messaggio, poi apriamo l'app
+                
+                statusText.innerText = 'Abbonamento Attivato!';
+                statusText.classList.add('success-text');
+                
+                subText.innerText = '6 mesi Premium a partire da oggi.';
+                
+                //nomi con l'animazione dal basso
+                signatures.style.display = 'block';
+                
                 setTimeout(() => {
+                    appLoader.style.display = 'block'; 
+                    
+                    setTimeout(() => {
+                        window.location.href = "spotify:home";
+                    }, 1500);
 
-                    // --- MODIFICA QUI IL LINK SE VUOI UNA PLAYLIST ---
-                    // Es: window.location.href = "spotify:playlist:37i9dQZF1DXcBWIGoYBM5M";
-                    window.location.href = "spotify:home";
+                }, 6500);
 
-                }, 1500);
-
-            }, 3500); // 3500 millisecondi = 3.5 secondi
+            }, 3000); 
         });
     </script>
 
 </body>
-
 </html>
